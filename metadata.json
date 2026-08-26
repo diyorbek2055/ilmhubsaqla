@@ -1,0 +1,6 @@
+{
+  "name": "ILMHUBSAQLA",
+  "description": "ILMHUBSAQLA — Smart Video Downloader 🚀 Fast, simple, and high-quality authorized video metadata explorer & downloader.",
+  "requestFramePermissions": ["clipboard-read", "clipboard-write"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
