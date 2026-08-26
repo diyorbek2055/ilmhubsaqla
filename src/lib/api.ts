@@ -1,6 +1,9 @@
 import { ApiResponse, VideoMetadata, DownloadJob } from '../types';
 
 const API_TIMEOUT = 25000; // 25 seconds
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
+const getApiUrl = (path: string) => `${API_BASE_URL}${path}`;
 
 export class ApiError extends Error {
   code: string;
@@ -60,7 +63,7 @@ export const fetchVideoInfo = async (url: string, signal?: AbortSignal): Promise
   }
 
   try {
-    const res = await fetch('/api/info', {
+    const res = await fetch(getApiUrl('/api/info'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -113,7 +116,7 @@ export const createDownloadJob = async (
   }
 
   try {
-    const res = await fetch('/api/download', {
+    const res = await fetch(getApiUrl('/api/download'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -158,7 +161,7 @@ export const createDownloadJob = async (
  */
 export const checkJobStatus = async (jobId: string): Promise<DownloadJob> => {
   try {
-    const res = await fetch(`/api/download/${jobId}/status`, {
+    const res = await fetch(getApiUrl(`/api/download/${jobId}/status`), {
       method: 'GET',
     });
 
